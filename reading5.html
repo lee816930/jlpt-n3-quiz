@@ -1,0 +1,527 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Cache-Control" content="no-store, no-cache, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<title>JLPT N3 文法、讀解問題5</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body {
+    margin: 0; padding: 0;
+    font-family: "Noto Serif JP", "Noto Sans JP", "Yu Mincho", "Microsoft JhengHei", "PingFang TC", serif;
+    color: #2c3e50; min-height: 100vh; -webkit-text-size-adjust: 100%;
+    background: #f7f3ea;
+  }
+  /* 和風柔和背景 */
+  .bg { position: fixed; inset: 0; z-index: -4; pointer-events: none;
+    background: radial-gradient(ellipse at 14% 12%, rgba(255,205,214,.28) 0%, transparent 42%),
+                radial-gradient(ellipse at 86% 10%, rgba(203,224,240,.26) 0%, transparent 40%),
+                radial-gradient(ellipse at 50% 96%, rgba(240,220,175,.20) 0%, transparent 48%), #f7f3ea; }
+  .bg::before { content: ""; position: absolute; inset: 0; opacity: .3;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.07'/%3E%3C/svg%3E"); }
+  .asanoha { position: fixed; inset: 0; z-index: -3; pointer-events: none; opacity: .20;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='60' height='60' viewBox='0 0 60 60'%3E%3Cg fill='none' stroke='%23a68a64' stroke-width='1'%3E%3Cpath d='M30 0 L30 60 M0 30 L60 30 M0 0 L60 60 M60 0 L0 60'/%3E%3Cpath d='M30 0 L15 15 L30 30 L45 15 Z M30 30 L15 45 L30 60 L45 45 Z'/%3E%3C/g%3E%3C/svg%3E"); }
+  .seigaiha { position: fixed; left: 0; right: 0; bottom: 0; height: 220px; z-index: -3; opacity: .60;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='60' viewBox='0 0 120 60'%3E%3Cg fill='none' stroke='%238fb3cc' stroke-width='1.4'%3E%3Cpath d='M0 60 A60 60 0 0 1 120 60'/%3E%3Cpath d='M0 60 A45 45 0 0 1 90 60'/%3E%3Cpath d='M30 60 A45 45 0 0 1 120 60'/%3E%3C/g%3E%3C/svg%3E");
+    background-repeat: repeat-x; }
+  .frame { position: fixed; inset: 0; border: 10px solid transparent; z-index: -1; pointer-events: none; opacity: .55;
+    border-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100'%3E%3Cpath d='M0 0 L100 0 L100 100 L0 100 Z' fill='none' stroke='%23c8a46a' stroke-width='4'/%3E%3C/svg%3E") 30 stretch; }
+  .fuji { position: fixed; left: 50%; bottom: 80px; transform: translateX(-50%); width: 460px; max-width: 78vw; z-index: -2; opacity: .20; pointer-events: none; }
+  .torii { position: fixed; left: 3%; top: 36px; width: 120px; z-index: -2; opacity: .20; pointer-events: none; }
+  .lantern { position: fixed; right: 3%; top: 24px; width: 66px; z-index: -2; opacity: .30; pointer-events: none; }
+  .petal { position: fixed; top: -24px; color: #e8a7b5; font-size: 15px; z-index: -1; pointer-events: none; animation: fall linear infinite; opacity: .62; }
+  @keyframes fall { 0%{transform:translateY(-24px) rotate(0);opacity:0} 12%{opacity:.62} 88%{opacity:.62} 100%{transform:translateY(104vh) rotate(320deg);opacity:0} }
+
+  /* 振り仮名：強制置於漢字正上方，預設隱藏，字級稍大且不壓行 */
+  ruby {
+    ruby-position: over;
+    -webkit-ruby-position: before;
+    ruby-align: center;
+  }
+  rt {
+    ruby-position: over;
+    -webkit-ruby-position: before;
+    font-size: 0.68em;
+    line-height: 1.15;
+    letter-spacing: 0;
+    font-weight: normal;
+    color: #a9712f;
+  }
+  ruby rt { display: none; }
+  .ruby-on ruby rt,
+  .result ruby rt,
+  .ev-block ruby rt,
+  .opt-exp ruby rt,
+  .wrong-item ruby rt { display: ruby-text; }
+  .ruby-on .article-body, .ruby-on .q-text, .ruby-on .opt-line,
+  .ruby-on .options label { line-height: 2.5; }
+  .ruby-on .article-panel, .ruby-on .q-card { padding-top: clamp(20px, 3vw, 28px); }
+  .result, .ev-block, .opt-exp { line-height: 2.35; padding-top: 12px; }
+
+  .container { max-width: 1240px; margin: 0 auto; padding: 20px 20px 100px; }
+  .nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-bottom: 20px; }
+  .brand { display: flex; align-items: center; gap: 10px; cursor: pointer; }
+  .seal { display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; background: #9b3030; color: #fff; border-radius: 4px; font-weight: bold; }
+  .brand-txt { font-size: 1.05rem; font-weight: bold; color: #7f2b2b; }
+  .nav-btns { display: flex; gap: 8px; flex-wrap: wrap; }
+  button { font-family: inherit; font-weight: bold; cursor: pointer; border-radius: 8px;
+    min-height: 44px; padding: 9px 16px; font-size: .9rem; border: 1.5px solid #c7b293;
+    background: rgba(255,255,255,.9); color: #6b4f35; transition: background .18s, border-color .18s; }
+  button:hover { background: #fff; border-color: #9b3030; }
+  .btn-primary { background: #9b3030; color: #fff; border-color: #9b3030; }
+  .btn-primary:disabled { opacity: .45; cursor: not-allowed; }
+  .btn-kana { background: rgba(235,245,251,.92); color: #2b647f; border-color: #9cc2d6; }
+  .count-pill { background: #9b3030; color: #fff; padding: 1px 8px; border-radius: 10px; font-size: .8rem; margin-left: 5px; }
+
+  .status { text-align: center; color: #8a6f52; font-size: .9rem; margin-bottom: 16px; }
+  .home-hero { text-align: center; background: rgba(255,255,255,.88); border: 1.5px solid #dfd2bc; border-radius: 16px;
+    padding: clamp(26px,5vw,44px) 22px; margin-bottom: 24px; box-shadow: 0 6px 20px rgba(120,90,60,.06); }
+  .home-hero h1 { font-size: clamp(1.7rem,5vw,2.3rem); color: #7f2b2b; margin: 0; letter-spacing: 2px; }
+  .home-hero p { color: #7a6a56; margin: 10px 0 0; line-height: 1.8; }
+  .home-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap: 16px; }
+  .home-card { text-align: left; background: rgba(255,255,255,.94); border: 1.5px solid #dfd2bc; border-radius: 14px;
+    padding: 22px; cursor: pointer; font-family: inherit; color: #2c3e50; box-shadow: 0 4px 14px rgba(120,90,60,.06); }
+  .home-card:hover { border-color: #9b3030; background: #fff; transform: translateY(-2px); }
+  .hc-title { font-size: 1.15rem; font-weight: bold; color: #7f2b2b; margin-bottom: 6px; }
+  .hc-desc { font-size: .88rem; color: #756757; line-height: 1.65; }
+
+  /* 答題：電腦左右分欄（左 2 篇文章、右 6 題）、手機上下 */
+  .exam-layout { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 20px; align-items: start; }
+  .articles-col { display: flex; flex-direction: column; gap: 16px; }
+  .article-panel { background: rgba(255,255,255,.97); border: 1.5px solid #dfd2bc; border-radius: 14px;
+    padding: clamp(16px,2.5vw,24px); box-shadow: 0 4px 14px rgba(120,90,60,.05); position: relative; }
+  .article-panel::before { content:""; position:absolute; top:0; left:0; right:0; height:4px;
+    background: linear-gradient(90deg,#d9b48a,#e8c9c9,#bcd3e2,#d9b48a); border-radius: 14px 14px 0 0; opacity:.8; }
+  .art-title { font-size: clamp(1.1rem,3vw,1.3rem); color: #7f2b2b; font-weight: bold; margin: 8px 0 10px; }
+  .article-body { font-size: clamp(.95rem,2.1vw,1.03rem); line-height: 2.05; white-space: pre-line; color: #2f2a25; }
+  .art-trans, .vocab-box { display: none; margin-top: 14px; }
+  .art-trans { padding: 12px 14px; background: #fdfaf3; border-left: 4px solid #c9a87c; border-radius: 0 8px 8px 0;
+    font-size: .9rem; line-height: 1.9; white-space: pre-line; color: #4b4238; }
+  .vocab-box { padding: 12px 14px; background: #f8f5ee; border: 1px solid #e5dccb; border-radius: 8px; }
+  .vocab-box h4 { margin: 0 0 6px; font-size: .9rem; color: #7f2b2b; }
+  .vocab-item { font-size: .85rem; line-height: 1.75; color: #4b4238; }
+  .after-submit { display: none; }
+
+  .questions-panel { display: flex; flex-direction: column; gap: 14px; }
+  .q-card { background: rgba(255,255,255,.96); border: 1.5px solid #dfd2bc; border-radius: 12px;
+    padding: clamp(14px,2.5vw,20px); box-shadow: 0 3px 12px rgba(120,90,60,.05); }
+  .q-num { display: inline-block; background: #9b3030; color: #fff; padding: 3px 11px; border-radius: 16px; font-size: .8rem; font-weight: bold; margin-bottom: 9px; }
+  .q-text { font-size: clamp(.96rem,2.3vw,1.05rem); line-height: 1.85; margin-bottom: 12px; font-weight: 600; color: #2f2a25; }
+  .options label { display: flex; align-items: flex-start; background: #fff; border: 1.5px solid #e5dccb; border-radius: 8px;
+    padding: 10px 12px; margin: 7px 0; cursor: pointer; line-height: 1.75; font-size: clamp(.92rem,2.3vw,1rem); min-height: 46px; }
+  .options label:hover { border-color: #b76b6b; background: #fffaf7; }
+  .options input[type="radio"] { margin-right: 10px; margin-top: 4px; accent-color: #9b3030; width: 18px; height: 18px; flex-shrink: 0; }
+  .result { display: none; margin-top: 12px; padding: 14px; background: #fdfaf3; border: 1.5px solid #e5dccb; border-radius: 10px; font-size: .91rem; line-height: 1.75; }
+  .verdict { font-size: 1.05rem; font-weight: bold; margin-bottom: 8px; }
+  .ok { color: #27744a; } .ng { color: #a73d3d; }
+  .ev-block { background: #fff; border-left: 4px solid #2f6f9f; padding: 10px 12px; margin: 8px 0; border-radius: 0 8px 8px 0; }
+  .opt-exp { background: #fff; border: 1px solid #e5dccb; border-radius: 8px; padding: 9px 12px; margin: 6px 0; }
+
+  /* 雙篇切換列與上一篇／下一篇 */
+  .article-tabs { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+    background: rgba(255,255,255,.92); border: 1.5px solid #dfd2bc; border-radius: 12px;
+    padding: 10px 12px; margin-bottom: 16px; box-shadow: 0 3px 10px rgba(120,90,60,.05); }
+  .tab-list { display: flex; gap: 8px; flex-wrap: wrap; flex: 1 1 260px; min-width: 0; }
+  .tab-pill { display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px;
+    min-height: 46px; padding: 6px 18px; border-radius: 22px; font-size: .92rem; white-space: nowrap; }
+  .tab-pill.active { background: #9b3030; color: #fff; border-color: #9b3030; }
+  .tab-meta { font-size: .73rem; font-weight: normal; opacity: .88; }
+  .tab-nav, .article-nav-bottom { display: flex; gap: 8px; flex-wrap: nowrap; }
+  .tab-nav .btn-nav, .article-nav-bottom .btn-nav { min-height: 44px; padding: 8px 14px; white-space: nowrap; }
+  button:disabled { opacity: .42; cursor: not-allowed; }
+  .article-nav-bottom { justify-content: center; margin: 16px 0; }
+  .section-heading { font-size: 1.02rem; font-weight: bold; color: #7f2b2b; margin: 0 0 12px; }
+
+  .submit-bar { text-align: center; margin: 20px 0; }
+  .submit-bar button { padding: 13px 36px; font-size: 1.05rem; }
+  .score-banner { text-align: center; font-size: 1.3rem; font-weight: bold; padding: 16px; border-radius: 10px; margin: 20px 0; display: none; }
+  .score-good { background: #e6f4ea; color: #20663f; border: 1.5px solid #8fc7a3; }
+  .score-bad { background: #fbeaea; color: #8f3535; border: 1.5px solid #dca4a4; }
+  .score-banner button { margin-top: 12px; }
+
+  .wrong-item { background: rgba(255,255,255,.96); border: 1.5px solid #dfd2bc; border-radius: 12px; padding: 16px; margin-bottom: 14px; }
+  .wi-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+  .wi-title { font-weight: bold; color: #7f2b2b; font-size: 1.05rem; }
+  .wi-meta { font-size: .88rem; color: #6b5c4a; margin-bottom: 10px; }
+  .wrong-empty { text-align: center; padding: 46px 20px; background: rgba(255,255,255,.88); border: 1.5px solid #dfd2bc; border-radius: 12px; color: #8a6f52; line-height: 1.8; }
+  .hidden { display: none !important; }
+
+  @media (max-width: 900px) { .exam-layout { grid-template-columns: 1fr; } }
+  @media (max-width: 600px) {
+    .container { padding: 14px 10px 80px; }
+    .nav { justify-content: center; }
+    .article-tabs { padding: 8px; gap: 8px; }
+    .tab-list { flex: 1 1 100%; }
+    .tab-pill { flex: 1 1 0; padding: 6px 8px; }
+    .tab-nav, .article-nav-bottom { width: 100%; }
+    .tab-nav .btn-nav, .article-nav-bottom .btn-nav { flex: 1 1 0; padding: 8px 6px; }
+    .fuji, .torii, .lantern { opacity: .12; }
+    .frame { border-width: 7px; }
+  }
+</style>
+</head>
+<body>
+<div class="bg"></div><div class="asanoha"></div><div class="seigaiha"></div><div class="frame"></div>
+<svg class="fuji" viewBox="0 0 420 160" xmlns="http://www.w3.org/2000/svg"><path d="M20 150 L170 30 Q200 8 230 30 L380 150 Z" fill="#8b5a5a"/><path d="M158 52 Q200 20 242 52 L222 42 Q200 28 178 42 Z" fill="#fff"/></svg>
+<svg class="torii" viewBox="0 0 100 120" xmlns="http://www.w3.org/2000/svg"><path d="M5 15 Q50 5 95 15 L95 25 Q50 16 5 25 Z" fill="#a54a4a"/><rect x="12" y="30" width="76" height="8" fill="#a54a4a"/><rect x="20" y="30" width="10" height="90" fill="#a54a4a"/><rect x="70" y="30" width="10" height="90" fill="#a54a4a"/></svg>
+<svg class="lantern" viewBox="0 0 60 100" xmlns="http://www.w3.org/2000/svg"><rect x="24" y="5" width="12" height="6" fill="#8a6b4b"/><ellipse cx="30" cy="45" rx="22" ry="34" fill="#f0b8b0" stroke="#b56a62" stroke-width="2"/><rect x="24" y="79" width="12" height="6" fill="#8a6b4b"/></svg>
+
+<div class="container">
+  <div class="nav">
+    <div class="brand" onclick="showScreen('home')"><span class="seal">読5</span><span class="brand-txt">JLPT N3 文法、讀解問題5</span></div>
+    <div class="nav-btns" id="nav-btns"></div>
+  </div>
+
+  <div id="screen-home">
+    <div class="home-hero">
+      <div style="color:#c49a6c;letter-spacing:10px;margin-bottom:8px;">✿ ❀ ✿</div>
+      <h1>JLPT N3 文法、讀解問題5</h1>
+      <p>內容理解（中文）｜次の文を読んで、後の問いに対する答えとして最もよいものを、1・2・3・4から一つ選びなさい。</p>
+    </div>
+    <div class="home-grid">
+      <button class="home-card" onclick="startRound()">
+        <div class="hc-title">📖 N3 讀解 問題 5（內容理解・中文）</div>
+        <div class="hc-desc">每次 2 篇文章、共 6 題，可自由切換上一篇／下一篇。送出後即顯示全文翻譯、重點字與各題完整解析。</div>
+      </button>
+      <button class="home-card" onclick="openWrongBook()">
+        <div class="hc-title">📕 錯題本<span class="count-pill" id="home-wrong-count">0</span></div>
+        <div class="hc-desc">依文章檢視答錯題目、原文段落、你的選項、正確答案、假名切換與完整解析。</div>
+      </button>
+    </div>
+  </div>
+
+  <div id="screen-quiz" class="hidden">
+    <div class="status" id="quiz-status"></div>
+    <div class="article-tabs" id="exam-tabs"></div>
+    <div class="exam-wrap" id="exam-wrap"></div>
+    <div class="article-nav-bottom" id="article-nav-bottom"></div>
+    <div id="score-banner" class="score-banner"></div>
+  </div>
+
+  <div id="screen-wrong" class="hidden">
+    <div class="status" id="wrong-status"></div>
+    <div id="wrong-container"></div>
+  </div>
+</div>
+
+<script>
+const BANK_PATH = 'n3_reading5_bank.json';
+const WRONG_KEY = 'jlpt_n3_reading5_wrong';
+const USED_KEY  = 'jlpt_n3_reading5_used';
+const ARTICLES_PER_ROUND = 2;
+
+let bank = [], currentArticles = [], pageIndex = 0, currentArticle = null;
+let graded = {}, answers = {}, rubyOn = false, wrongPractice = false;
+let roundReset = false, submitted = {}, screen = 'home';
+
+function getWrong(){ try{ return JSON.parse(localStorage.getItem(WRONG_KEY)||'[]'); }catch(e){return [];} }
+function saveWrong(l){ localStorage.setItem(WRONG_KEY, JSON.stringify(l)); updateCounts(); }
+function getUsed(){ try{ return JSON.parse(localStorage.getItem(USED_KEY)||'[]'); }catch(e){return [];} }
+function saveUsed(ids){ localStorage.setItem(USED_KEY, JSON.stringify(ids)); }
+/* 題號在各篇文章內都從 1 開始，故錯題本以「文章ID-題號」為唯一鍵，避免跨篇覆蓋 */
+function wrongKey(aid,qid){ return aid+'-'+qid; }
+function entryKey(e){ return e.key || wrongKey(e.aid,e.qid); }
+function addWrong(aid,q,ua){
+  const l=getWrong(), key=wrongKey(aid,q.id), i=l.findIndex(x=>entryKey(x)===key);
+  const e={key,aid,qid:q.id,userAns:ua,ts:Date.now()};
+  if(i>=0) l[i]=e; else l.push(e);
+  saveWrong(l);
+}
+function removeWrong(key){ saveWrong(getWrong().filter(x=>entryKey(x)!==key)); }
+function updateCounts(){
+  const n=getWrong().length;
+  ['home-wrong-count'].forEach(id=>{const el=document.getElementById(id); if(el) el.textContent=n;});
+  const nav=document.getElementById('nav-wrong-count'); if(nav) nav.textContent=n;
+}
+
+function renderNav(){
+  let h='<button onclick="location.href=\'index.html?v=20261229\'">← 返回首頁</button>';
+  if(screen!=='home') h+='<button onclick="showScreen(\'home\')">讀解首頁</button>';
+  h+='<button onclick="openWrongBook()">📕 錯題本<span class="count-pill" id="nav-wrong-count">'+getWrong().length+'</span></button>';
+  if(screen==='quiz'){
+    h+='<button class="btn-kana" onclick="toggleRuby()">👁 顯示假名</button>';
+    h+='<button onclick="nextRound()">🔄 下一回合</button>';
+  }
+  if(screen==='wrong'){
+    h+='<button class="btn-primary" onclick="practiceWrong()">✏️ 重新練習錯題</button>';
+    h+='<button onclick="clearWrong()">🗑️ 清空錯題本</button>';
+  }
+  document.getElementById('nav-btns').innerHTML=h;
+  updateCounts();
+}
+function showScreen(name){
+  screen=name;
+  ['home','quiz','wrong'].forEach(s=>document.getElementById('screen-'+s).classList.toggle('hidden',s!==name));
+  renderNav();
+  if(name==='wrong') renderWrongBook();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function toggleRuby(){
+  rubyOn=!rubyOn;
+  document.getElementById('exam-wrap').classList.toggle('ruby-on',rubyOn);
+  document.querySelector('.nav-btns .btn-kana').textContent = rubyOn ? '🙈 隱藏假名' : '👁 顯示假名';
+}
+
+function pickArticles(){
+  const used=getUsed();
+  let avail=bank.filter(a=>!used.includes(a.id));
+  let reset=false;
+  if(avail.length<ARTICLES_PER_ROUND){ avail=bank.slice(); saveUsed([]); reset=true; }
+  return { chosen: avail.sort(()=>Math.random()-.5).slice(0,ARTICLES_PER_ROUND).sort((a,b)=>a.id-b.id), reset };
+}
+function updateStatus(){
+  let msg='已練習 '+getUsed().length+' / '+bank.length+' 篇';
+  if(wrongPractice) msg+='　（錯題重新練習）';
+  if(roundReset) msg+='　・　20 篇已全部練習完一輪，題庫已重置';
+  document.getElementById('quiz-status').textContent=msg;
+}
+function beginRound(list, resetFlag, wrongMode){
+  wrongPractice=wrongMode; roundReset=resetFlag; rubyOn=false;
+  currentArticles=list; answers={}; graded={}; submitted={};
+  renderExam();
+  showArticle(0);
+  showScreen('quiz');
+}
+function startRound(){
+  const {chosen,reset}=pickArticles();
+  beginRound(chosen, reset, false);
+}
+function nextRound(){
+  const {chosen,reset}=pickArticles();
+  beginRound(chosen, reset, false);
+}
+function practiceWrong(){
+  const l=getWrong();
+  if(!l.length){ alert('錯題本目前是空的！'); return; }
+  const aids=[...new Set(l.map(x=>x.aid))];
+  beginRound(bank.filter(a=>aids.includes(a.id)), false, true);
+}
+
+/* 切換篇目只改變顯示，不清空 answers／DOM，保留兩篇已勾選與已送出狀態 */
+function showArticle(idx){
+  if(idx<0 || idx>=currentArticles.length) return;
+  pageIndex=idx;
+  currentArticle=currentArticles[idx];
+  document.querySelectorAll('.article-section').forEach((el,i)=>el.classList.toggle('hidden',i!==idx));
+  document.getElementById('score-banner').style.display='none';
+  updateTabs();
+  updateStatus();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+function prevArticle(){ showArticle(Math.max(0, pageIndex-1)); }
+function nextArticle(){ showArticle(Math.min(currentArticles.length-1, pageIndex+1)); }
+
+function navButtonsHTML(){
+  const n=currentArticles.length;
+  return `<button type="button" class="btn-nav" onclick="prevArticle()" ${pageIndex<=0?'disabled':''}>← 上一篇</button>
+    <button type="button" class="btn-nav" onclick="nextArticle()" ${pageIndex>=n-1?'disabled':''}>下一篇 →</button>`;
+}
+function updateTabs(){
+  const box=document.getElementById('exam-tabs');
+  if(!box) return;
+  let h='<div class="tab-list" role="tablist">';
+  currentArticles.forEach((a,i)=>{
+    const done=a.questions.filter((q,qi)=>answers[i+'-'+qi]!=null).length;
+    const meta=submitted[i] ? '✓ 已送出' : (done ? '已選 '+done+' / '+a.questions.length : '未作答');
+    h+=`<button type="button" class="tab-pill${i===pageIndex?' active':''}" role="tab" aria-selected="${i===pageIndex}" onclick="showArticle(${i})">第 ${i+1} 篇<span class="tab-meta">${meta}</span></button>`;
+  });
+  h+='</div><div class="tab-nav">'+navButtonsHTML()+'</div>';
+  box.innerHTML=h;
+  const bottom=document.getElementById('article-nav-bottom');
+  if(bottom) bottom.innerHTML=navButtonsHTML();
+}
+function updateArticleSubmit(ai){
+  if(submitted[ai]) return;
+  const a=currentArticles[ai], b=document.getElementById('btn-submit-'+ai);
+  if(!a || !b) return;
+  const done=a.questions.filter((q,qi)=>answers[ai+'-'+qi]!=null).length;
+  b.disabled=(done<a.questions.length);
+  b.textContent=done<a.questions.length
+    ? `送出第 ${ai+1} 篇答案（已選 ${done} / ${a.questions.length} 題）`
+    : `送出第 ${ai+1} 篇答案（${a.questions.length} 題）`;
+}
+
+function renderExam(){
+  const wrap=document.getElementById('exam-wrap');
+  wrap.innerHTML='';
+  wrap.classList.remove('ruby-on');
+  document.getElementById('score-banner').style.display='none';
+
+  wrap.innerHTML=currentArticles.map((a,ai)=>{
+    const vocabHtml=a.vocab.map(v=>'<div class="vocab-item">・'+v.word+'（'+v.reading+'）：'+v.meaning+'</div>').join('');
+    const qHtml=a.questions.map((q,qi)=>{
+      const key=ai+'-'+qi;
+      const opts=q.options.map((o,oi)=>`
+        <label><input type="radio" name="q${key}" value="${oi+1}"><span class="opt-line">${oi+1}. ${q.options_ruby[oi]}</span></label>`).join('');
+      return `<div class="q-card" id="qcard-${key}">
+        <div class="q-num">第 ${qi+1} 題</div>
+        <div class="q-text">${q.question_ruby}</div>
+        <div class="options">${opts}</div>
+        <div class="result" id="res-${key}"></div>
+      </div>`;
+    }).join('');
+    return `<div class="article-section${ai===0?'':' hidden'}" id="section-${ai}">
+      <div class="section-heading">📖 文章 ${ai+1} / ${currentArticles.length}（${a.questions.length} 題）</div>
+      <div class="exam-layout">
+        <div class="articles-col">
+          <div class="article-panel" id="art-panel-${ai}">
+            <span class="q-num">${a.theme}</span>
+            <div class="art-title">${a.title}</div>
+            <div class="article-body">${a.article_ruby}</div>
+            <div class="after-submit art-trans"><strong>📜 文章全文中文翻譯：</strong><br>${a.article_translation}</div>
+            <div class="after-submit vocab-box"><h4>📖 重點單字／文法（${a.vocab.length}）</h4>${vocabHtml}</div>
+          </div>
+        </div>
+        <div class="questions-panel">
+          ${qHtml}
+          <div class="submit-bar">
+            <button class="btn-primary" id="btn-submit-${ai}" disabled onclick="submitArticle(${ai})">送出第 ${ai+1} 篇答案（${a.questions.length} 題）</button>
+          </div>
+        </div>
+      </div>
+    </div>`;
+  }).join('');
+  if(rubyOn) wrap.classList.add('ruby-on');
+  updateTabs();
+  currentArticles.forEach((_,i)=>updateArticleSubmit(i));
+}
+
+document.addEventListener('change', (e)=>{
+  if(screen!=='quiz' || !e.target.name) return;
+  const m=e.target.name.match(/^q(\d+)-(\d+)$/);
+  if(!m) return;
+  const ai=Number(m[1]);
+  answers[e.target.name.slice(1)]=parseInt(e.target.value,10);
+  updateArticleSubmit(ai);
+  updateTabs();
+});
+
+function submitArticle(ai){
+  const a=currentArticles[ai];
+  if(submitted[ai]) return;
+  submitted[ai]=true;
+  document.getElementById('btn-submit-'+ai).style.display='none';
+
+  a.questions.forEach((q,qi)=>{
+    const key=ai+'-'+qi;
+    const sel=document.querySelector(`input[name="q${key}"]:checked`);
+    const ua=sel?parseInt(sel.value,10):null;
+    answers[key]=ua;
+    document.querySelectorAll(`input[name="q${key}"]`).forEach(r=>r.disabled=true);
+    const ci=q.correct_index, ok=(ua===ci+1);
+    graded[key]=true;
+    const wkey=wrongKey(a.id,q.id);
+    if(ok){ if(wrongPractice||getWrong().some(x=>entryKey(x)===wkey)) removeWrong(wkey); }
+    else addWrong(a.id,q,ua);
+
+    let h=`<div class="verdict ${ok?'ok':'ng'}">${ok?'⭕ 正確':'❌ 錯誤'}　｜　你的答案：${ua||'未作答'}　／　正確答案：${ci+1}</div>
+      <div class="ev-block"><strong>🎯 解題思路：</strong>${q.explanation}<br><br>
+        <strong>📌 原文依據：</strong>${q.evidence_ruby}<br>
+        中譯：${q.evidence_translation}</div>
+      <div style="margin-top:8px;"><strong>📝 全選項逐句解析：</strong></div>`;
+    q.options.forEach((o,oi)=>{
+      h+=`<div class="opt-exp"><div style="display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap;">
+        <strong>選項 ${oi+1}：${q.options_ruby[oi]}</strong><span class="${oi===ci?'ok':'ng'}">${oi===ci?'⭕ 正確':'❌ 錯誤'}</span></div>
+        <div style="color:#4b5a68;">中譯：${q.options_translation[oi]}</div>
+        <div>解析：${q.option_explanations[oi]}</div></div>`;
+    });
+    document.getElementById('res-'+key).innerHTML=h;
+    document.getElementById('res-'+key).style.display='block';
+  });
+
+  // 該篇送出後才記錄已練習篇數
+  if(!wrongPractice){
+    const used=getUsed();
+    if(!used.includes(a.id)) saveUsed([...used,a.id]);
+  }
+  const sec=document.getElementById('section-'+ai);
+  sec.querySelectorAll('.after-submit').forEach(el=>el.style.display='block');
+  updateStatus(); updateCounts(); updateTabs();
+  showScore();
+}
+
+function showScore(){
+  const allDone=currentArticles.every((_,i)=>submitted[i]);
+  let ok=0,total=0;
+  currentArticles.forEach((a,ai)=>a.questions.forEach((q,qi)=>{ total++; if(answers[ai+'-'+qi]===q.correct_index+1) ok++; }));
+  const curOk=currentArticle.questions.filter((q,qi)=>answers[pageIndex+'-'+qi]===q.correct_index+1).length;
+  const curTotal=currentArticle.questions.length;
+  const b=document.getElementById('score-banner');
+  if(allDone){
+    b.className='score-banner '+(ok>=Math.ceil(total/2)?'score-good':'score-bad');
+    b.innerHTML=`<div>本回合總結：${ok} / ${total}（${currentArticles.length} 篇文章）</div>
+      <div><button class="btn-primary" onclick="nextRound()">🔄 下一回合（新 ${ARTICLES_PER_ROUND} 篇）</button></div>`;
+  } else {
+    const isLast=pageIndex+1>=currentArticles.length;
+    const firstUnsub=currentArticles.findIndex((_,i)=>!submitted[i]);
+    b.className='score-banner '+(curOk>=Math.ceil(curTotal/2)?'score-good':'score-bad');
+    b.innerHTML=`<div>第 ${pageIndex+1} 篇得分：${curOk} / ${curTotal}</div>
+      <div><button class="btn-primary" onclick="${isLast ? 'showArticle('+firstUnsub+')' : 'nextArticle()'}">${isLast ? '← 回到第 '+(firstUnsub+1)+' 篇' : '📖 下一篇 →'}</button></div>`;
+  }
+  b.style.display='block';
+  b.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+function openWrongBook(){ showScreen('wrong'); }
+function renderWrongBook(){
+  const l=getWrong(), box=document.getElementById('wrong-container');
+  document.getElementById('wrong-status').textContent='📕 錯題本　・　待複習 '+l.length+' 題';
+  if(!l.length){ box.innerHTML='<div class="wrong-empty">目前沒有錯題，加油！🌸<br>答錯的題目會自動收錄於此。</div>'; return; }
+  const byArt={}; l.forEach(e=>{ (byArt[e.aid]=byArt[e.aid]||[]).push(e); });
+  box.innerHTML='';
+  Object.keys(byArt).forEach(aid=>{
+    const a=bank.find(x=>x.id===Number(aid)); if(!a) return;
+    const wrap=document.createElement('div');
+    wrap.innerHTML=`<h3 style="color:#7f2b2b;margin:18px 0 8px;">《${a.title}》</h3>`;
+    byArt[aid].forEach(e=>{
+      const q=a.questions.find(x=>x.id===e.qid); if(!q) return;
+      const item=document.createElement('div'); item.className='wrong-item';
+      item.innerHTML=`
+        <div class="wi-head"><span class="wi-title">第 ${q.id} 題　${q.question}</span>
+          <button onclick="removeWrongAndRefresh(${a.id},${q.id})">✓ 標記已熟記（移出）</button></div>
+        <div class="wi-meta">你的錯誤選項：<strong>${e.userAns||'未作答'}</strong>　／　正確答案：<strong>${q.correct_index+1}</strong></div>
+        <details><summary style="cursor:pointer;color:#2b647f;">原文段落（點開）</summary>
+          <div style="margin-top:8px;line-height:1.9;">${a.article}</div></details>
+        <div class="btn-row"><button class="btn-kana" onclick="showWrongAnalysis(${a.id},${q.id},this)">查看完整解析</button></div>
+        <div class="result" id="wr-${a.id}-${q.id}"></div>`;
+      wrap.appendChild(item);
+    });
+    box.appendChild(wrap);
+  });
+}
+function showWrongAnalysis(aid,qid,btn){
+  const key=wrongKey(aid,qid), box=document.getElementById('wr-'+key);
+  if(box.style.display==='block'){ box.style.display='none'; btn.textContent='查看完整解析'; return; }
+  const a=bank.find(x=>x.id===aid), q=a.questions.find(x=>x.id===qid), e=getWrong().find(x=>entryKey(x)===key);
+  let h=`<div class="verdict ng">你的答案：${e?e.userAns:'未作答'}　／　正確答案：${q.correct_index+1}</div>
+    <div class="ev-block"><strong>🎯 解題思路：</strong>${q.explanation}<br><br><strong>📌 原文依據：</strong>${q.evidence_ruby}<br>中譯：${q.evidence_translation}</div>
+    <div style="margin-top:8px;"><strong>📜 文章全文翻譯：</strong><br>${a.article_translation}</div>
+    <div style="margin-top:8px;"><strong>📝 全選項逐句解析：</strong></div>`;
+  q.options.forEach((o,oi)=>{
+    h+=`<div class="opt-exp"><div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px;">
+      <strong>選項 ${oi+1}：${q.options_ruby[oi]}</strong><span class="${oi===q.correct_index?'ok':'ng'}">${oi===q.correct_index?'⭕ 正確':'❌ 錯誤'}</span></div>
+      <div style="color:#4b5a68;">中譯：${q.options_translation[oi]}</div>
+      <div>解析：${q.option_explanations[oi]}</div></div>`;
+  });
+  box.innerHTML=h; box.style.display='block'; btn.textContent='收合解析';
+}
+function removeWrongAndRefresh(aid,qid){ removeWrong(wrongKey(aid,qid)); renderWrongBook(); }
+function clearWrong(){ if(confirm('確定清空錯題本嗎？')){ saveWrong([]); renderWrongBook(); } }
+
+(function(){
+  for(let i=0;i<10;i++){
+    const p=document.createElement('div'); p.className='petal'; p.textContent='🌸';
+    p.style.left=Math.random()*100+'vw'; p.style.fontSize=(12+Math.random()*7)+'px';
+    p.style.animationDuration=(11+Math.random()*9)+'s'; p.style.animationDelay=(-Math.random()*12)+'s';
+    document.body.appendChild(p);
+  }
+})();
+fetch(BANK_PATH,{cache:'no-cache'})
+  .then(r=>{if(!r.ok)throw new Error('題庫讀取失敗');return r.json();})
+  .then(d=>{bank=d;showScreen('home');})
+  .catch(e=>{document.getElementById('screen-home').innerHTML='<div class="wrong-empty">載入失敗：'+e.message+'<br>請確認 n3_reading5_bank.json 與 reading5.html 在同一目錄。</div>';});
+</script>
+</body>
+</html>
